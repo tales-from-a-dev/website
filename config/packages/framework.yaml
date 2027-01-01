@@ -17,8 +17,6 @@ framework:
     php_errors:
         log: true
 
-    ide: 'phpstorm://open?url=file://%%f&line=%%l'
-
 when@test:
     framework:
         test: true
