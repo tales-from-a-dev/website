@@ -29,7 +29,6 @@ final class ProcessDailyTrafficCommand
     {
         $io->title('Processing daily traffic');
 
-        $error = false;
         try {
             $result = $this->handle(new ProcessDailyTrafficMessage());
 
@@ -48,9 +47,9 @@ final class ProcessDailyTrafficCommand
                 $exception->getMessage(),
             ]);
 
-            $error = true;
-        } finally {
-            return $error ? Command::FAILURE : Command::SUCCESS;
+            return Command::FAILURE;
         }
+
+        return Command::SUCCESS;
     }
 }

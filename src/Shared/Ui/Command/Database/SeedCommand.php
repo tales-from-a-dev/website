@@ -51,9 +51,9 @@ final readonly class SeedCommand
             $error = true;
         } finally {
             $this->entityManager->close();
-
-            return $error ? Command::FAILURE : Command::SUCCESS;
         }
+
+        return $error ? Command::FAILURE : Command::SUCCESS;
     }
 
     private function seedSettings(SymfonyStyle $io): void

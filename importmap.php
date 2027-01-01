@@ -22,19 +22,20 @@ declare(strict_types=1);
  *     package_specifier?: string, // Remote "package-name/path" specifier, defaults to the import name
  *     type?: 'js'|'css'|'json',
  *     entrypoint?: bool,
+ *     esm?: bool,                 // Whether jsDelivr's ESM build is used, defaults to true
  * }>
  */
 return [
-    'app' => ['path' => './assets/app.js', 'entrypoint' => true],
-    '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
+    '@fontsource-variable/inter' => ['version' => '5.3.2'],
+    '@fontsource-variable/inter/index.min.css' => ['version' => '5.3.2', 'type' => 'css'],
+    '@fontsource-variable/jetbrains-mono' => ['version' => '5.3.1'],
+    '@fontsource-variable/jetbrains-mono/index.min.css' => ['version' => '5.3.1', 'type' => 'css'],
     '@hotwired/stimulus' => ['version' => '3.2.2'],
     '@hotwired/turbo' => ['version' => '8.0.23'],
-    'mini-svg-data-uri' => ['version' => '1.4.4'],
-    '@stimulus-components/scroll-to' => ['version' => '5.0.1'],
-    'chart.js' => ['version' => '4.6.2'],
     '@kurkle/color' => ['version' => '0.6.6'],
-    '@fontsource-variable/inter' => ['version' => '5.3.0'],
-    '@fontsource-variable/inter/index.min.css' => ['version' => '5.3.0', 'type' => 'css'],
-    '@fontsource-variable/jetbrains-mono' => ['version' => '5.3.0'],
-    '@fontsource-variable/jetbrains-mono/index.min.css' => ['version' => '5.3.0', 'type' => 'css'],
+    '@stimulus-components/scroll-to' => ['version' => '5.0.1'],
+    '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
+    'app' => ['path' => './assets/app.js', 'entrypoint' => true],
+    'chart.js' => ['version' => '4.6.4'],
+    'mini-svg-data-uri' => ['version' => '1.4.4'],
 ];

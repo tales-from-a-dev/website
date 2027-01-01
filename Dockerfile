@@ -1,7 +1,7 @@
 #syntax=docker/dockerfile:1
 
 # Versions
-FROM dunglas/frankenphp:1-php8.5 AS frankenphp_upstream
+FROM dunglas/frankenphp:1-php8.6 AS frankenphp_upstream
 
 # The different stages of this Dockerfile are meant to be built into separate images
 # https://docs.docker.com/build/building/multi-stage/#stop-at-a-specific-build-stage
@@ -23,10 +23,10 @@ RUN <<-EOF
 		file \
 		git \
 		postgresql-client
-	install-php-extensions \
-		@composer \
+	install-php-extensions --install-composer \
 		apcu \
 		intl \
+		mbstring \
 		opcache \
 		redis \
 		xml \
@@ -79,10 +79,13 @@ RUN <<-EOF
 		iptables \
 		jq \
 		sudo
-	install-php-extensions xdebug
+	# TODO: use the xdebug handle once a stable release supports PHP 8.6
+	install-php-extensions --unsupported-extensions=force 'xdebug:^3.6@dev'
 	rm -rf /var/lib/apt/lists/*
 	useradd -m -s /bin/bash nonroot
-	echo "nonroot ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/nonroot
+	# Allow nonroot to run only the firewall script as root, without a password
+	echo "nonroot ALL=(root) NOPASSWD: /app/.devcontainer/init-firewall.sh" > /etc/sudoers.d/init-firewall
+	chmod 0440 /etc/sudoers.d/init-firewall
 	git config --system --add safe.directory /app
 EOF
 
