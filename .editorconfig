@@ -24,7 +24,7 @@ indent_style = tab
 [**/{Dockerfile,Caddyfile,*.sh}]
 indent_style = tab
 
-[{compose.*yaml,.github/**/*.yaml}]
+[{compose.*yaml,.devcontainer/compose.*yaml,.github/**/*.yaml}]
 indent_size = 2
 
 [**.md]

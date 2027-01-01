@@ -1,5 +1,5 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/tales-from-a-dev/website/ci.yaml?style=for-the-badge)](https://github.com/tales-from-a-dev/website/actions/workflows/ci.yml)
-![PHP Version](https://img.shields.io/badge/php-8.5-4f5b93.svg?style=for-the-badge)
+![PHP Version](https://img.shields.io/badge/php-8.6-4f5b93.svg?style=for-the-badge)
 ![Symfony Version](https://img.shields.io/badge/symfony-8.2-000.svg?style=for-the-badge)
 ![Tailwind Version](https://img.shields.io/badge/tailwind-4.3-00bcff.svg?style=for-the-badge)
 ![PostgreSQL Version](https://img.shields.io/badge/postgresql-17-6395be.svg?style=for-the-badge)
@@ -10,7 +10,7 @@ A personal website built with Symfony showcasing development experiences, projec
 
 ## 📋 Overview
 
-This is a modern web application built with Symfony 8.2 and PHP 8.5, featuring:
+This is a modern web application built with Symfony 8.2 and PHP 8.6, featuring:
 - **Modular Architecture**: Organized into domain modules (Analytics, Contact, Experience, GitHub, Resume, Settings, User)
 - **Internationalization**: English (default) and French, with locale-prefixed routes (`/fr/...`)
 - **SEO**: XML sitemap (PrestaSitemapBundle), JSON-LD structured data, dynamic `robots.txt`, hreflang alternate links
@@ -23,7 +23,7 @@ This is a modern web application built with Symfony 8.2 and PHP 8.5, featuring:
 ## 🛠 Tech Stack
 
 ### Backend
-- **Language**: PHP 8.5
+- **Language**: PHP 8.6
 - **Framework**: Symfony 8.2
 - **ORM**: Doctrine ORM 3.5
 - **Server**: FrankenPHP

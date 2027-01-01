@@ -28,16 +28,14 @@ final readonly class SendContactProcessor implements ProcessorInterface
         Assert::notNull($data->email);
         Assert::notNull($data->content);
 
-        $success = true;
-
         try {
             $this->contactService->notify($data);
         } catch (\Exception $exception) {
             $this->logger->error($exception->getMessage(), $exception->getTrace());
 
-            $success = false;
-        } finally {
-            return $success;
+            return false;
         }
+
+        return true;
     }
 }

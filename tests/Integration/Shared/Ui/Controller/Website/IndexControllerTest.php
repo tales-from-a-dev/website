@@ -87,8 +87,8 @@ final class IndexControllerTest extends WebTestCase
     public function testItShowsThePostsOfTheRequestedLocale(): void
     {
         // without the header, RedirectToPreferredLocale sends /fr back to the English homepage
-        $this->browser()
-            ->request('GET', '/fr', ['headers' => ['Accept-Language' => 'fr']])
+        $this->browser(server: ['HTTP_ACCEPT_LANGUAGE' => 'fr'])
+            ->visit('/fr')
             ->assertSuccessful()
             ->assertSee('Premier article')
             ->assertNotSee('Untranslated post')

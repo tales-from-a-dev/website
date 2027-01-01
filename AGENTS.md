@@ -4,11 +4,11 @@ Welcome, AI assistant. Please follow these guidelines when contributing to this 
 
 ## Project Overview
 
-Tales From a Dev is a portfolio website built with **Symfony 8.2** and **PHP 8.5+**, following **Domain-Driven Design (DDD)** principles with a layered architecture. The site is bilingual (English / French) with locale-prefixed routes and ships SEO primitives (sitemap, JSON-LD, robots).
+Tales From a Dev is a portfolio website built with **Symfony 8.2** and **PHP 8.6+**, following **Domain-Driven Design (DDD)** principles with a layered architecture. The site is bilingual (English / French) with locale-prefixed routes and ships SEO primitives (sitemap, JSON-LD, robots).
 
 ## Stack
 
-- **Backend**: PHP 8.5 / Symfony 8.2 / Doctrine ORM 3.5
+- **Backend**: PHP 8.6 / Symfony 8.2 / Doctrine ORM 3.5
 - **Frontend**: Tailwind CSS 4.3 / Stimulus / Symfony AssetMapper / Twig Components / Turbo
 - **Server**: FrankenPHP (Caddy-based)
 - **Database**: PostgreSQL 17
@@ -136,7 +136,7 @@ Give the epic and its sub-issues the same context label (e.g. `search`) plus `fe
 ## PHP Code Standards
 
 ### Syntax and Style
-- PHP 8.5+ syntax with constructor property promotion
+- PHP 8.6+ syntax with constructor property promotion
 - PSR-1, PSR-2, PSR-4, PSR-12 standards
 - Yoda conditions: `if (null === $value)` (project convention)
 - Strict comparisons only (`===`, `!==`)
@@ -217,7 +217,7 @@ Test environment uses `compose.test.yaml`. Run `make db-test` to prepare the tes
 
 - **PHPStan** at Level 8 with Symfony and Doctrine extensions (`phpstan.dist.neon`)
 - **PHP CS Fixer** with Symfony + risky rules (`.php-cs-fixer.dist.php`)
-- **Rector** targeting PHP 8.5 (`rector.php`)
+- **Rector** targeting PHP 8.6 (`rector.php`)
 - **Twig CS Fixer** (`.twig-cs-fixer.dist.php`)
 
 CI runs all checks on every push/PR via `.github/workflows/ci.yaml`.

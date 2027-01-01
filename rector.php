@@ -12,5 +12,5 @@ return RectorConfig::configure()
         __DIR__.'/tests',
     ])
     ->withPreparedSets(deadCode: true)
-    ->withPhpSets(php85: true)
+    ->withPhpSets(php86: true)
 ;
