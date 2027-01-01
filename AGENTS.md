@@ -4,11 +4,11 @@ Welcome, AI assistant. Please follow these guidelines when contributing to this 
 
 ## Project Overview
 
-Tales From a Dev is a portfolio website built with **Symfony 8.1** and **PHP 8.5+**, following **Domain-Driven Design (DDD)** principles with a layered architecture. The site is bilingual (English / French) with locale-prefixed routes and ships SEO primitives (sitemap, JSON-LD, robots).
+Tales From a Dev is a portfolio website built with **Symfony 8.2** and **PHP 8.5+**, following **Domain-Driven Design (DDD)** principles with a layered architecture. The site is bilingual (English / French) with locale-prefixed routes and ships SEO primitives (sitemap, JSON-LD, robots).
 
 ## Stack
 
-- **Backend**: PHP 8.5 / Symfony 8.1 / Doctrine ORM 3.5
+- **Backend**: PHP 8.5 / Symfony 8.2 / Doctrine ORM 3.5
 - **Frontend**: Tailwind CSS 4.3 / Stimulus / Symfony AssetMapper / Twig Components / Turbo
 - **Server**: FrankenPHP (Caddy-based)
 - **Database**: PostgreSQL 17

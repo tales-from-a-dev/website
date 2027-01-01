@@ -1,0 +1,2 @@
+scheduler:
+    use_messenger_routing: false

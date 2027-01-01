@@ -26,7 +26,7 @@ final readonly class TaskProvider implements ScheduleProviderInterface
         return new Schedule()
             ->stateful($this->cache) // ensure missed tasks are executed
             ->processOnlyLastMissedRun(true) // ensure only last missed task is run
-            ->with(
+            ->add(
                 RecurringMessage::every(
                     frequency: '1 day',
                     message: new RunCommandMessage('db-tools:backup --quiet'),
