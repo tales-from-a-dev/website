@@ -49,7 +49,7 @@ make test-integration
 make fixer           # Fix PHP + Twig style
 make phpstan         # Static analysis (Level 8)
 make rector-dry      # Check Rector suggestions
-make linter          # Lint Twig, YAML, validate Doctrine mapping
+make linter          # Lint Twig, YAML, container, validate Doctrine mapping
 ```
 
 ## Architecture

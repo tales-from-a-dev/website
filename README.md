@@ -186,7 +186,7 @@ This command will:
 | `make twigcsfixer` | Fix Twig coding style |
 | `make twigcsfixer-dry` | Check Twig coding style (dry-run) |
 | `make fixer` | Fix PHP and Twig coding style |
-| `make linter` | Lint Twig, YAML, and validate Doctrine mapping |
+| `make linter` | Lint Twig, YAML, container, and validate Doctrine mapping |
 
 ## 🔧 Environment Variables
 
