@@ -137,10 +137,17 @@ jobs:
             docker compose -f compose.yaml -f compose.prod.yaml --env-file .env --env-file .env.deploy up --no-build --remove-orphans --wait
 
             docker system prune --force
+            docker image prune --all --force --filter "label=org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY"
           EOF
 
       - name: Delete SSH
         run: rm -rf ~/.ssh/
+
+      # The container health check only covers Caddy, not the application
+      - name: Check the homepage
+        env:
+          SERVER_NAME: ${{ vars.SERVER_NAME }}
+        run: curl --fail --silent --show-error --location --output /dev/null --max-time 20 --retry 5 --retry-delay 5 --retry-all-errors "https://$SERVER_NAME/"
 
   prune:
     name: Prune old images
