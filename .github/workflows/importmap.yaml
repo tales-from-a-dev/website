@@ -45,6 +45,7 @@ jobs:
       - name: List outdated packages
         run: |
           outdated=$(bin/console importmap:outdated --format=json || true)
+          outdated=$(jq 'map(select(."latest-status" != "withheld"))' <<< "$outdated")
           jq -r '.[] | "::warning title=Outdated importmap package::\(.name) \(.current) → \(.latest)"' <<< "$outdated"
           {
             echo '## Outdated importmap packages'

@@ -18,6 +18,7 @@ label:
     email: 'Email'
     experience_type: 'Type'
     experience_position: 'Position'
+    experience_period: 'Period'
     full_name: 'Name'
     password: 'Password'
     start_at: 'Start at'

@@ -3879,7 +3879,7 @@
                         "$ref": "#/$defs/nodes/web_link"
                     },
                     "lock": {
-                        "$ref": "#/$defs/types/variable"
+                        "$ref": "#/$defs/nodes/lock"
                     },
                     "semaphore": {
                         "$ref": "#/$defs/types/variable"
@@ -5167,6 +5167,89 @@
                         "redact_except": []
                     },
                     "scoped_clients": []
+                }
+            },
+            "lock": {
+                "anyOf": [
+                    {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "enabled": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            },
+                            "resources": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/object_null_or_true",
+                                        "additionalProperties": {
+                                            "$ref": "#/$defs/types/variable",
+                                            "description": "Each store is a DSN, a store keyword, the id of a service holding a connection, or an array with a \"service_id\" key and an \"advisory\" key."
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/array_null_or_true",
+                                        "items": {
+                                            "type": [
+                                                "string"
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "type": [
+                                            "string"
+                                        ]
+                                    }
+                                ],
+                                "description": "Defaults to a \"default\" resource using the semaphore store when it is supported, the flock store otherwise."
+                            }
+                        },
+                        "patternProperties": {
+                            "^resource$": {
+                                "$ref": "#/$defs/types/variable"
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "additionalProperties": {
+                            "$ref": "#/$defs/types/variable",
+                            "description": "Each store is a DSN, a store keyword, the id of a service holding a connection, or an array with a \"service_id\" key and an \"advisory\" key."
+                        },
+                        "properties": {
+                            "enabled": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            }
+                        },
+                        "propertyNames": {
+                            "not": {
+                                "enum": [
+                                    "resources",
+                                    "resource"
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "$ref": "#/$defs/types/array_null_or_true",
+                        "items": {
+                            "type": [
+                                "string"
+                            ]
+                        }
+                    },
+                    {
+                        "type": [
+                            "string",
+                            "boolean"
+                        ]
+                    }
+                ],
+                "default": {
+                    "enabled": true,
+                    "resources": []
                 }
             },
             "mailer": {
@@ -14149,6 +14232,9 @@
         "http_client": {
             "$ref": "#/$defs/nodes/http_client"
         },
+        "lock": {
+            "$ref": "#/$defs/nodes/lock"
+        },
         "mailer": {
             "$ref": "#/$defs/nodes/mailer"
         },
@@ -14261,6 +14347,9 @@
                     "$ref": "#/$defs/nodes/http_client"
                 },
                 "imports": true,
+                "lock": {
+                    "$ref": "#/$defs/nodes/lock"
+                },
                 "mailer": {
                     "$ref": "#/$defs/nodes/mailer"
                 },
@@ -14387,6 +14476,9 @@
                     "$ref": "#/$defs/nodes/http_client"
                 },
                 "imports": true,
+                "lock": {
+                    "$ref": "#/$defs/nodes/lock"
+                },
                 "mailer": {
                     "$ref": "#/$defs/nodes/mailer"
                 },
@@ -14507,6 +14599,9 @@
                 },
                 "http_client": {
                     "$ref": "#/$defs/nodes/http_client"
+                },
+                "lock": {
+                    "$ref": "#/$defs/nodes/lock"
                 },
                 "mailer": {
                     "$ref": "#/$defs/nodes/mailer"

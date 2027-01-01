@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "076e7b3f1b02905ea70c83bd04e2ffb5",
+    "content-hash": "9f1f62d10daf9eeb22406d80617b884a",
     "packages": [
         {
             "name": "async-aws/core",
@@ -5627,6 +5627,93 @@
             ],
             "time": "2026-12-28T20:21:39+00:00",
             "published-time": "2026-12-30T11:10:29+00:00"
+        },
+        {
+            "name": "symfony/lock",
+            "version": "v8.2.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/lock.git",
+                "reference": "b467b2cd94d8697db86deb4c34c501e255d9cb5d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/lock/zipball/b467b2cd94d8697db86deb4c34c501e255d9cb5d",
+                "reference": "b467b2cd94d8697db86deb4c34c501e255d9cb5d",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.4.1",
+                "psr/log": "^1|^2|^3"
+            },
+            "conflict": {
+                "doctrine/dbal": "<4.3",
+                "symfony/config": "<8.2",
+                "symfony/dependency-injection": "<8.2"
+            },
+            "require-dev": {
+                "doctrine/dbal": "^4.3",
+                "predis/predis": "^1.1|^2.0|^3.0",
+                "symfony/config": "^8.2",
+                "symfony/dependency-injection": "^8.2",
+                "symfony/serializer": "^6.4|^7.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\Component\\Lock\\": ""
+                },
+                "exclude-from-classmap": [
+                    "/Tests/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Jérémy Derussé",
+                    "email": "jeremy@derusse.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Creates and manages locks, a mechanism to provide exclusive access to a shared resource",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "cas",
+                "flock",
+                "locking",
+                "mutex",
+                "redlock",
+                "semaphore"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/lock/tree/v8.2.3"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-12-29T17:44:58+00:00",
+            "published-time": "2026-12-30T11:13:01+00:00"
         },
         {
             "name": "symfony/mailer",
@@ -15691,79 +15778,6 @@
                 }
             ],
             "time": "2026-12-23T09:10:27+00:00"
-        },
-        {
-            "name": "zenstruck/messenger-test",
-            "version": "v1.16.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/zenstruck/messenger-test.git",
-                "reference": "605d8453a63d8cc2c353a856630917dc301618c7"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/zenstruck/messenger-test/zipball/605d8453a63d8cc2c353a856630917dc301618c7",
-                "reference": "605d8453a63d8cc2c353a856630917dc301618c7",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.1",
-                "symfony/deprecation-contracts": "^2.2|^3.0",
-                "symfony/framework-bundle": "^6.4.15|^7.0|^8.0",
-                "symfony/messenger": "^6.4.4|^7.0|^8.0",
-                "zenstruck/assert": "^1.0"
-            },
-            "require-dev": {
-                "phpstan/phpstan": "^2.1",
-                "phpunit/phpunit": "^11.5|^12|^13",
-                "symfony/browser-kit": "^6.4|^7.0|^8.0",
-                "symfony/clock": "^6.4|^7.0|^8.0",
-                "symfony/runtime": "^6.4|^7.0|^8.0",
-                "symfony/yaml": "^6.4|^7.0|^8.0"
-            },
-            "suggest": {
-                "symfony/clock": "A PSR-20 clock implementation in order to support DelayStamp."
-            },
-            "type": "symfony-bundle",
-            "autoload": {
-                "psr-4": {
-                    "Zenstruck\\Messenger\\Test\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Kevin Bond",
-                    "email": "kevinbond@gmail.com"
-                }
-            ],
-            "description": "Assertions and helpers for testing your symfony/messenger queues.",
-            "homepage": "https://github.com/zenstruck/messenger-test",
-            "keywords": [
-                "Messenger",
-                "dev",
-                "queue",
-                "symfony",
-                "test"
-            ],
-            "support": {
-                "issues": "https://github.com/zenstruck/messenger-test/issues",
-                "source": "https://github.com/zenstruck/messenger-test/tree/v1.16.1"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/kbond",
-                    "type": "github"
-                },
-                {
-                    "url": "https://github.com/nikophil",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-11-25T07:27:43+00:00"
         }
     ],
     "aliases": [],

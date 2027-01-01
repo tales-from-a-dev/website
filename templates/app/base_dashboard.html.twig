@@ -71,15 +71,20 @@
         </twig:Sidebar>
         <twig:Sidebar:SidebarInset>
             <header class="bg-background sticky top-0 flex h-16 shrink-0 items-center justify-end gap-2 border-b px-4">
-                <twig:Button
-                    variant="ghost"
-                    size="icon"
-                    href="{{ logout_path() }}"
-                    title="{{ 'btn.logout'|trans({}, 'forms') }}"
-                    data-turbo="false"
-                >
-                    <twig:Ux:Icon name="lucide:log-out" />
-                </twig:Button>
+                {% set logout = logout_form() %}
+                <form method="post" action="{{ logout.action }}" data-turbo="false">
+                    {% for name, value in logout.fields %}
+                        <input type="hidden" name="{{ name }}" value="{{ value }}"{% if name == logout.csrf_field %} data-controller="csrf-protection"{% endif %}>
+                    {% endfor %}
+                    <twig:Button
+                        variant="ghost"
+                        size="icon"
+                        type="submit"
+                        title="{{ 'btn.logout'|trans({}, 'forms') }}"
+                    >
+                        <twig:Ux:Icon name="lucide:log-out" />
+                    </twig:Button>
+                </form>
             </header>
             <div {{ block(main_attributes) }}>
                 {{ block(main) }}

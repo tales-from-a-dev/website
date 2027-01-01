@@ -6,6 +6,7 @@ namespace App\Settings\Ui\Controller\Dashboard;
 
 use App\Settings\Domain\Entity\Settings;
 use App\Settings\Domain\Enum\SettingsRouteNameEnum;
+use App\Settings\Infrastructure\Repository\SettingsRepository;
 use App\Settings\Infrastructure\State\Processor\UpdateSettingsProcessor;
 use App\Settings\Ui\Form\Data\SettingsDto;
 use App\Settings\Ui\Form\Type\SettingsType;
@@ -35,7 +36,10 @@ final class IndexController extends AbstractController
 
     public function __invoke(
         Request $request,
-        #[MapEntity(expr: 'repository.findFirst()')]
+        // @phpstan-ignore argument.type (the generic closure type of MapEntity rejects concrete repositories)
+        #[MapEntity(expr: static function (Request $request, SettingsRepository $repository): ?Settings {
+            return $repository->findFirst();
+        })]
         Settings $settings,
     ): Response {
         $dto = $this->objectMapper->map($settings, SettingsDto::class);

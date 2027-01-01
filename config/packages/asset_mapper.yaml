@@ -4,6 +4,7 @@ framework:
         paths:
             - assets/
         missing_import_mode: strict
+        minimum_release_age: 604800 # 7 days, like the Dependabot cooldown
 
 when@prod:
     framework:

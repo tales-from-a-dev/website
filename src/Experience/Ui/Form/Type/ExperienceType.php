@@ -9,6 +9,7 @@ use App\Experience\Domain\Enum\ExperienceTypeEnum;
 use App\Experience\Ui\Form\Data\ExperienceDto;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\CallbackTransformer;
+use Symfony\Component\Form\Extension\Core\Type\BoundsType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
@@ -54,16 +55,23 @@ class ExperienceType extends AbstractType
                 ],
                 'empty_data' => '',
             ])
-            ->add('startAt', DateType::class, [
-                'label' => 'label.start_at',
-                'format' => 'yyyy-MM-dd',
-                'input' => 'datetime_immutable',
-            ])
-            ->add('endAt', DateType::class, [
-                'label' => 'label.end_at',
-                'format' => 'yyyy-MM-dd',
-                'input' => 'datetime_immutable',
-                'required' => false,
+            ->add('period', BoundsType::class, [
+                'label' => 'label.experience_period',
+                'type' => DateType::class,
+                'inherit_data' => true,
+                'options' => [
+                    'format' => 'yyyy-MM-dd',
+                    'input' => 'datetime_immutable',
+                ],
+                'from_options' => [
+                    'label' => 'label.start_at',
+                    'property_path' => 'startAt',
+                ],
+                'to_options' => [
+                    'label' => 'label.end_at',
+                    'property_path' => 'endAt',
+                    'required' => false,
+                ],
             ])
         ;
 
@@ -73,9 +81,9 @@ class ExperienceType extends AbstractType
                     // transform the array to a string
                     return s(', ')->join($tagsAsArray ?? [])->trim()->toString();
                 },
-                static function (string $tagsAsString): array {
+                static function (?string $tagsAsString): array {
                     // transform the string back to an array
-                    return s($tagsAsString)->trim()->split(', ');
+                    return null === $tagsAsString ? [] : s($tagsAsString)->trim()->split(', ');
                 }
             ))
         ;

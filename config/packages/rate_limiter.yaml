@@ -1,0 +1,14 @@
+rate_limiter:
+    limiters:
+        contact:
+            policy: sliding_window
+            limit: 10
+            interval: '1 hour'
+
+when@test:
+    rate_limiter:
+        limiters:
+            contact:
+                policy: sliding_window
+                limit: 2
+                interval: '1 hour'

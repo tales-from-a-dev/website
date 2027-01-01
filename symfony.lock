@@ -242,6 +242,18 @@
             "ref": "dbe101f67224906c96b528ca84ea22bcba00bd2b"
         }
     },
+    "symfony/lock": {
+        "version": "8.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "8.2",
+            "ref": "472277fb1c5d4445a9f474a9c2dd66c9b59a3167"
+        },
+        "files": [
+            "config/packages/lock.yaml"
+        ]
+    },
     "symfony/mailer": {
         "version": "7.3",
         "recipe": {
@@ -537,14 +549,5 @@
             "config/packages/zenstruck_foundry.yaml",
             "src/Story/AppStory.php"
         ]
-    },
-    "zenstruck/messenger-test": {
-        "version": "1.13",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "1.7",
-            "ref": "e0d2a904cd584d15bcbb4c4a011549840bc01daf"
-        }
     }
 }

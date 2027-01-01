@@ -62,8 +62,8 @@ final class NewControllerTest extends WebTestCase
             ->selectField('experience_position', ExperiencePositionEnum::BackendDeveloper->value)
             ->fillField('experience_technologies', 'Symfony, Stimulus, Turbo, Tailwind CSS')
             ->fillField('experience_description', 'Awesome job')
-            ->fillField('experience_startAt', \IntlDateFormatter::formatObject($startAt = new \DateTimeImmutable('today last year'), 'yyyy-MM-dd'))
-            ->fillField('experience_endAt', \IntlDateFormatter::formatObject($endAt = new \DateTimeImmutable('today'), 'yyyy-MM-dd'))
+            ->fillField('experience_period_from', \IntlDateFormatter::formatObject($startAt = new \DateTimeImmutable('today last year'), 'yyyy-MM-dd'))
+            ->fillField('experience_period_to', \IntlDateFormatter::formatObject($endAt = new \DateTimeImmutable('today'), 'yyyy-MM-dd'))
             ->click('submit')
             ->assertSuccessful()
             ->assertSeeIn(
@@ -87,6 +87,27 @@ final class NewControllerTest extends WebTestCase
         $this->assertSame($endAt->format(\DateTimeInterface::ATOM), $experience->endAt?->format(\DateTimeInterface::ATOM));
     }
 
+    public function testItCanCreateExperienceWithoutTechnologies(): void
+    {
+        $user = UserFactory::createOne();
+
+        self::ensureKernelShutdown();
+
+        $this->browser()
+            ->actingAs($user)
+            ->visit('/dashboard/experience/new')
+            ->fillField('experience_company', 'Facebook')
+            ->selectField('experience_type', ExperienceTypeEnum::PermanentContract->value)
+            ->selectField('experience_position', ExperiencePositionEnum::BackendDeveloper->value)
+            ->fillField('experience_technologies', '')
+            ->fillField('experience_period_from', '2024-01-01')
+            ->click('submit')
+            ->assertSuccessful()
+        ;
+
+        $this->assertSame([], ExperienceFactory::last()->technologies);
+    }
+
     public function testItTriggerErrorsWithInvalidData(): void
     {
         $user = UserFactory::createOne();
@@ -105,13 +126,13 @@ final class NewControllerTest extends WebTestCase
             ->selectField('experience_position', ExperiencePositionEnum::BackendDeveloper->value)
             ->fillField('experience_technologies', 'Symfony, Stimulus, Turbo, Tailwind CSS')
             ->fillField('experience_description', 'Awesome job')
-            ->fillField('experience_startAt', \IntlDateFormatter::formatObject($startAt = new \DateTimeImmutable('today last year'), 'yyyy-MM-dd'))
-            ->fillField('experience_endAt', \IntlDateFormatter::formatObject($startAt->modify('-2 days'), 'yyyy-MM-dd'))
+            ->fillField('experience_period_from', \IntlDateFormatter::formatObject($startAt = new \DateTimeImmutable('today last year'), 'yyyy-MM-dd'))
+            ->fillField('experience_period_to', \IntlDateFormatter::formatObject($startAt->modify('-2 days'), 'yyyy-MM-dd'))
             ->click('submit')
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
-            ->assertElementCount('div[id=experience_endAt_errors]', 1)
+            ->assertElementCount('div[id=experience_period_to_errors]', 1)
             ->assertSeeIn(
-                'div[id=experience_endAt_errors]',
+                'div[id=experience_period_to_errors]',
                 $translator->trans(
                     id: 'This value should be greater than {{ compared_value }}.',
                     parameters: [
