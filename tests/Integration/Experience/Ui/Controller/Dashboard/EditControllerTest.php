@@ -105,9 +105,9 @@ final class EditControllerTest extends WebTestCase
             ->fillField('experience_endAt', \IntlDateFormatter::formatObject($startAt->modify('-2 days'), 'yyyy-MM-dd'))
             ->click('submit')
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
-            ->assertElementCount('p[id=experience_endAt_error_0]', 1)
+            ->assertElementCount('div[id=experience_endAt_errors]', 1)
             ->assertSeeIn(
-                'p[id=experience_endAt_error_0]',
+                'div[id=experience_endAt_errors]',
                 $translator->trans(
                     id: 'This value should be greater than {{ compared_value }}.',
                     parameters: [

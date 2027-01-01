@@ -93,9 +93,9 @@ final class SettingsControllerTest extends WebTestCase
             ->fillField('settings_averageDailyRate', '-100')
             ->click('submit')
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
-            ->assertElementCount('p[id=settings_availableAt_error_0]', 1)
+            ->assertElementCount('div[id=settings_availableAt_errors]', 1)
             ->assertSeeIn(
-                'p[id=settings_availableAt_error_0]',
+                'div[id=settings_availableAt_errors]',
                 $translator->trans(
                     id: 'This value should be greater than or equal to {{ compared_value }}.',
                     parameters: [
@@ -104,9 +104,9 @@ final class SettingsControllerTest extends WebTestCase
                     domain: 'validators',
                 )
             )
-            ->assertElementCount('p[id=settings_averageDailyRate_error_0]', 1)
+            ->assertElementCount('div[id=settings_averageDailyRate_errors]', 1)
             ->assertSeeIn(
-                'p[id=settings_averageDailyRate_error_0]',
+                'div[id=settings_averageDailyRate_errors]',
                 $translator->trans(
                     id: 'This value should be positive.',
                     domain: 'validators',

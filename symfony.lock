@@ -92,6 +92,9 @@
             ".php-cs-fixer.dist.php"
         ]
     },
+    "makinacorpus/db-tools-bundle": {
+        "version": "2.2.1"
+    },
     "omines/antispam-bundle": {
         "version": "0.1",
         "recipe": {
@@ -476,6 +479,9 @@
             "ref": "b8af60cec7149fd0cde0ec9d89ccb32335c4d9bd"
         },
         "files": []
+    },
+    "tales-from-a-dev/shadcn-bundle": {
+        "version": "v0.2.0"
     },
     "tales-from-a-dev/twig-tailwind-extra": {
         "version": "1.0",

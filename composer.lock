@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f883c926db4721bba817a063b86ea5d0",
+    "content-hash": "e4ea953935c02bbfef9a50707cf90058",
     "packages": [
         {
             "name": "async-aws/core",
@@ -9943,6 +9943,69 @@
             "time": "2026-07-23T02:04:59+00:00"
         },
         {
+            "name": "tales-from-a-dev/shadcn-bundle",
+            "version": "v0.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/tales-from-a-dev/shadcn-bundle.git",
+                "reference": "8d7020b36fd596de580b336dde61e73512147e12"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/tales-from-a-dev/shadcn-bundle/zipball/8d7020b36fd596de580b336dde61e73512147e12",
+                "reference": "8d7020b36fd596de580b336dde61e73512147e12",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.1",
+                "symfony/form": "^6.4 || ^7.0 || ^8.0",
+                "symfony/http-kernel": "^6.4 || ^7.0 || ^8.0",
+                "symfony/twig-bridge": "^6.4 || ^7.0 || ^8.0",
+                "symfony/twig-bundle": "^6.4 || ^7.0 || ^8.0",
+                "tales-from-a-dev/twig-tailwind-extra": "^1.5"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.15",
+                "phpunit/phpunit": "^10.5",
+                "symfony/framework-bundle": "^6.4 || ^7.0 || ^8.0",
+                "symfony/intl": "^6.4 || ^7.0 || ^8.0",
+                "symfony/security-csrf": "^6.4 || ^7.0 || ^8.0",
+                "symfony/translation": "^6.4 || ^7.0 || ^8.0"
+            },
+            "type": "symfony-bundle",
+            "autoload": {
+                "psr-4": {
+                    "TalesFromADev\\ShadcnBundle\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Romain Monteil",
+                    "email": "monteil.romain@gmail.com"
+                }
+            ],
+            "description": "A Symfony form theme for shadcn/ui",
+            "homepage": "https://github.com/tales-from-a-dev/shadcn-bundle",
+            "keywords": [
+                "bundle",
+                "form",
+                "shadcn",
+                "symfony",
+                "tailwind",
+                "theme"
+            ],
+            "support": {
+                "issues": "https://github.com/tales-from-a-dev/shadcn-bundle/issues",
+                "source": "https://github.com/tales-from-a-dev/shadcn-bundle/tree/v0.2.0"
+            },
+            "time": "2027-01-01T12:25:02+00:00",
+            "published-time": "2027-01-01T12:30:13+00:00"
+        },
+        {
             "name": "tales-from-a-dev/tailwind-merge-php",
             "version": "v0.5.1",
             "source": {
@@ -15460,5 +15523,5 @@
         "ext-xml": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
