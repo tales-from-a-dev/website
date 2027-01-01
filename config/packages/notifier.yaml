@@ -12,4 +12,4 @@ framework:
             low: [ 'email' ]
 
         admin_recipients:
-            - { email: '%app.contact_email%' }
+            - { email: '%app.contact_email%', phone: '%app.contact_phone%' }

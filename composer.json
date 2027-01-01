@@ -33,6 +33,7 @@
         "symfony/framework-bundle": "8.2.*",
         "symfony/free-mobile-notifier": "8.2.*",
         "symfony/http-client": "8.2.*",
+        "symfony/lock": "8.2.*",
         "symfony/mailer": "8.2.*",
         "symfony/monolog-bundle": "^4.0",
         "symfony/object-mapper": "8.2.*",
@@ -85,8 +86,7 @@
         "symfony/web-profiler-bundle": "8.2.*",
         "vincentlanglet/twig-cs-fixer": "^4.1",
         "zenstruck/browser": "^1.9",
-        "zenstruck/foundry": "^2.8",
-        "zenstruck/messenger-test": "^1.13"
+        "zenstruck/foundry": "^2.8"
     },
     "config": {
         "allow-plugins": {

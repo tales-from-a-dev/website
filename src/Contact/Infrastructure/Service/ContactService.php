@@ -7,9 +7,9 @@ namespace App\Contact\Infrastructure\Service;
 use App\Contact\Domain\Service\ContactServiceInterface;
 use App\Contact\Infrastructure\Notification\ContactNotification;
 use App\Contact\Ui\Form\Data\ContactDto;
+use Symfony\Component\Notifier\AdminRecipientsProviderInterface;
 use Symfony\Component\Notifier\Notification\Notification;
 use Symfony\Component\Notifier\NotifierInterface;
-use Symfony\Component\Notifier\Recipient\Recipient;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 final readonly class ContactService implements ContactServiceInterface
@@ -17,8 +17,7 @@ final readonly class ContactService implements ContactServiceInterface
     public function __construct(
         private NotifierInterface $notifier,
         private TranslatorInterface $translator,
-        private string $contactEmail,
-        private string $contactPhone,
+        private AdminRecipientsProviderInterface $adminRecipientsProvider,
     ) {
     }
 
@@ -30,8 +29,6 @@ final readonly class ContactService implements ContactServiceInterface
             ->importance(Notification::IMPORTANCE_URGENT)
         ;
 
-        $recipient = new Recipient($this->contactEmail, $this->contactPhone);
-
-        $this->notifier->send($notification, $recipient);
+        $this->notifier->send($notification, ...$this->adminRecipientsProvider->getAdminRecipients());
     }
 }

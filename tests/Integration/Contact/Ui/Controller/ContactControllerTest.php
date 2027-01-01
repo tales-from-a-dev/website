@@ -10,12 +10,17 @@ use Symfony\Component\Mailer\Messenger\SendEmailMessage;
 use Symfony\Component\Notifier\Message\SmsMessage;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Zenstruck\Browser\Test\HasBrowser;
-use Zenstruck\Messenger\Test\InteractsWithMessenger;
 
 final class ContactControllerTest extends WebTestCase
 {
     use HasBrowser;
-    use InteractsWithMessenger;
+
+    protected function setUp(): void
+    {
+        self::getContainer()->get('cache.rate_limiter')->clear();
+
+        self::ensureKernelShutdown();
+    }
 
     public function testItCanViewContactPage(): void
     {
@@ -40,26 +45,13 @@ final class ContactControllerTest extends WebTestCase
             ->assertSuccessful()
         ;
 
-        $this->transport('async')
-            ->queue()
-                ->assertNotEmpty()
-                ->assertContains(SendEmailMessage::class, 1)
-                ->assertContains(SmsMessage::class, 1)
-            ->back()
-            ->process()
-            ->dispatched()
-                ->assertContains(SendEmailMessage::class, 1)
-                ->assertContains(SmsMessage::class, 1)
-            ->back()
-            ->acknowledged()
-                ->assertContains(SendEmailMessage::class, 1)
-                ->assertContains(SmsMessage::class, 1)
-            ->back()
-            ->rejected()
-                ->assertEmpty()
-            ->back()
-            ->reset()
-        ;
+        $this->assertQueuedMessageCount(1, 'async', SendEmailMessage::class);
+        $this->assertQueuedMessageCount(1, 'async', SmsMessage::class);
+
+        $handled = $this->consumeQueuedMessages('async');
+
+        $this->assertSame(2, $handled);
+        $this->assertQueuedMessageCount(0, 'async');
     }
 
     public function testItTriggerErrorsWithInvalidData(): void
@@ -86,5 +78,35 @@ final class ContactControllerTest extends WebTestCase
                 $translator->trans(id: 'This value should not be blank.', domain: 'validators')
             )
         ;
+    }
+
+    public function testItRejectsTooManyMessages(): void
+    {
+        $translator = self::getContainer()->get(TranslatorInterface::class);
+
+        $browser = $this->browser();
+        foreach (['/contact', '/fr/contact'] as $path) {
+            $browser
+                ->visit($path)
+                ->click('submit')
+                ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
+            ;
+        }
+
+        $browser
+            ->visit('/contact')
+            ->fillField('contact_fullName', 'John Doe')
+            ->fillField('contact_email', 'johndoe@example.com')
+            ->fillField('contact_content', 'Hello World')
+            ->click('submit')
+            ->assertStatus(Response::HTTP_TOO_MANY_REQUESTS)
+            ->assertSeeIn(
+                '[data-slot=alert-title]',
+                $translator->trans(id: 'contact.send.rate_limited', domain: 'alert')
+            )
+            ->assertFieldEquals('contact_content', 'Hello World')
+        ;
+
+        $this->assertQueuedMessageCount(0, 'async');
     }
 }

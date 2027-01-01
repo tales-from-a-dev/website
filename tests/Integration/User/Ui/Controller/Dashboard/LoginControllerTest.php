@@ -61,4 +61,23 @@ final class LoginControllerTest extends WebTestCase
             )
         ;
     }
+
+    public function testItCanLogout(): void
+    {
+        $user = UserFactory::createOne();
+
+        self::ensureKernelShutdown();
+
+        $translator = self::getContainer()->get(TranslatorInterface::class);
+
+        $this->browser()
+            ->actingAs($user)
+            ->visit('/dashboard')
+            ->assertAuthenticated($user)
+            ->assertSeeElement('form[action="/logout"] input[data-controller="csrf-protection"]')
+            ->click($translator->trans(id: 'btn.logout', domain: 'forms'))
+            ->assertSuccessful()
+            ->assertNotAuthenticated()
+        ;
+    }
 }

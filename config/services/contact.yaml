@@ -7,9 +7,5 @@ services:
         autowire: true
         autoconfigure: true
 
-        bind:
-            string $contactEmail: '%app.contact_email%'
-            string $contactPhone: '%app.contact_phone%'
-
     App\Contact\:
         resource: '../../src/Contact/*'
