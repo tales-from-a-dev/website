@@ -9,6 +9,7 @@ $finder = new PhpCsFixer\Finder()
         'var',
     ])
     ->notPath([
+        'config/bundles.php',
         'config/reference.php',
     ])
 ;

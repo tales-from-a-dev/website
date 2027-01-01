@@ -1,15 +1,15 @@
-framework:
-    notifier:
-        chatter_transports:
-        texter_transports:
-            freemobile: '%env(FREE_MOBILE_DSN)%'
+# yaml-language-server: $schema=../schema.json
+notifier:
+    chatter_transports:
+    texter_transports:
+        freemobile: '%env(FREE_MOBILE_DSN)%'
 
-        channel_policy:
-            # use chat/slack, chat/telegram, sms/twilio or sms/nexmo
-            urgent: [ 'email', 'sms' ]
-            high: [ 'email' ]
-            medium: [ 'email' ]
-            low: [ 'email' ]
+    channel_policy:
+        # use chat/slack, chat/telegram, sms/twilio or sms/nexmo
+        urgent: [ 'email', 'sms' ]
+        high: [ 'email' ]
+        medium: [ 'email' ]
+        low: [ 'email' ]
 
-        admin_recipients:
-            - { email: '%app.contact_email%', phone: '%app.contact_phone%' }
+    admin_recipients:
+        - { email: '%app.contact_email%', phone: '%app.contact_phone%' }
