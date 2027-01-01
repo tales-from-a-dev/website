@@ -1,2 +1,3 @@
+# yaml-language-server: $schema=../schema.json
 scheduler:
     use_messenger_routing: false

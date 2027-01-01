@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 monolog:
     channels:
         - deprecation # Deprecations are logged in the dedicated "deprecation" channel when it exists
@@ -43,6 +44,7 @@ when@prod:
                 type: fingers_crossed
                 action_level: error
                 handler: grouped
+                channels: ["!deprecation"]
                 buffer_size: 50 # How many messages should be saved? Prevent memory leaks
             grouped:
                 type: group

@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../schema.json
+when@prod:
+    ux_icons:
+        # Suppress exceptions for missing icons in production
+        ignore_not_found: true

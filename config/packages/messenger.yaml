@@ -1,40 +1,39 @@
-framework:
-    messenger:
-        buses:
-            messenger.bus.default:
-                middleware:
-                    - doctrine_ping_connection
-                    - router_context
-                    - validation
-                    - doctrine_dbal_close_connection
-                    - doctrine_transaction
+# yaml-language-server: $schema=../schema.json
+messenger:
+    buses:
+        messenger.bus.default:
+            middleware:
+                - doctrine_ping_connection
+                - router_context
+                - validation
+                - doctrine_dbal_close_connection
+                - doctrine_transaction
 
-        # Uncomment this (and the failed transport below) to send failed messages to this transport for later handling.
-        failure_transport: failed
+    # Uncomment this (and the failed transport below) to send failed messages to this transport for later handling.
+    failure_transport: failed
 
-        transports:
-            # https://symfony.com/doc/current/messenger.html#transport-configuration
-            async:
-                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
-                options:
-                    auto_setup: false
-                    use_notify: true
-                    check_delayed_interval: 60000
-                retry_strategy:
-                    max_retries: 3
-                    multiplier: 2
-            failed: 'doctrine://default?queue_name=failed'
-            sync: 'sync://'
+    transports:
+        # https://symfony.com/doc/current/messenger.html#transport-configuration
+        async:
+            dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+            options:
+                auto_setup: false
+                use_notify: true
+                check_delayed_interval: 60000
+            retry_strategy:
+                max_retries: 3
+                multiplier: 2
+        failed: 'doctrine://default?queue_name=failed'
+        sync: 'sync://'
 
-        routing:
-            Symfony\Component\Mailer\Messenger\SendEmailMessage: async
-            Symfony\Component\Notifier\Message\ChatMessage: async
-            Symfony\Component\Notifier\Message\SmsMessage: async
+    routing:
+        Symfony\Component\Mailer\Messenger\SendEmailMessage: async
+        Symfony\Component\Notifier\Message\ChatMessage: async
+        Symfony\Component\Notifier\Message\SmsMessage: async
 
-            Presta\SitemapBundle\Messenger\DumpSitemapMessage: async
+        Presta\SitemapBundle\Messenger\DumpSitemapMessage: async
 
 when@test:
-    framework:
-        messenger:
-            transports:
-                async: 'in-memory://?serialize=true'
+    messenger:
+        transports:
+            async: 'in-memory://?serialize=true'
