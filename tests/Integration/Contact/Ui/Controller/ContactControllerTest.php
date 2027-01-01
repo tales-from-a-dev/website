@@ -74,15 +74,15 @@ final class ContactControllerTest extends WebTestCase
             ->click('submit')
             ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
             ->assertSeeIn(
-                'p[id=contact_fullName_error_0]',
+                'div[id=contact_fullName_errors]',
                 $translator->trans(id: 'This value should not be blank.', domain: 'validators')
             )
             ->assertSeeIn(
-                'p[id=contact_email_error_0]',
+                'div[id=contact_email_errors]',
                 $translator->trans(id: 'This value is not a valid email address.', domain: 'validators')
             )
             ->assertSeeIn(
-                'p[id=contact_content_error_0]',
+                'div[id=contact_content_errors]',
                 $translator->trans(id: 'This value should not be blank.', domain: 'validators')
             )
         ;

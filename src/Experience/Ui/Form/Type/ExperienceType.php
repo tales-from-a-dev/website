@@ -87,10 +87,6 @@ class ExperienceType extends AbstractType
             'data_class' => ExperienceDto::class,
             'empty_data' => new ExperienceDto(),
             'translation_domain' => 'forms',
-            'attr' => [
-                'data-slot' => 'field-group',
-                'class' => 'group/field-group @container/field-group flex w-full flex-col gap-7 data-[slot=checkbox-group]:gap-3 [&>[data-slot=field-group]]:gap-4',
-            ],
         ]);
     }
 }
