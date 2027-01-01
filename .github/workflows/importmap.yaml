@@ -21,6 +21,8 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    timeout-minutes: 15
+
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,8 +39,13 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --no-progress --no-scripts
 
-      - name: Audit for known vulnerabilities
+      - name: Audit importmap packages for known vulnerabilities
         run: bin/console importmap:audit
+
+      # Abandoned packages only warn: doctrine/annotations has no replacement
+      - name: Audit Composer packages for known vulnerabilities
+        if: ${{ !cancelled() }}
+        run: composer audit --locked --abandoned=report
 
       # Warn rather than fail: some packages are held back on purpose (@kurkle/color for chart.js).
       # The command exits 1 whenever something is outdated; a crash still fails on the jq parse below

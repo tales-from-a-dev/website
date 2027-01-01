@@ -234,9 +234,10 @@ twigcsfixer: ## Check Twig coding style
 fixer: phpcsfixer twigcsfixer ## Check PHP/Twig coding style
 .PHONY: fixer
 
-linter: ## Twig / Yaml & check DB mapping
+linter: ## Twig / Yaml / container & check DB mapping
 	@$(SYMFONY) lint:twig templates/ --format=github
 	@$(SYMFONY) lint:yaml translations/ config/ --format=github
+	@$(SYMFONY) lint:container
 	@$(SYMFONY) doctrine:schema:validate --skip-sync
 .PHONY: linter
 

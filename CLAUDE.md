@@ -29,7 +29,7 @@ make phpstan      # PHPStan level 8 (--memory-limit 256M)
 make phpcsfixer   # PHP CS Fixer (fix in place)
 make twigcsfixer  # Twig CS Fixer (fix in place)
 make rector       # Rector (apply refactors)
-make linter       # Lint Twig/YAML + validate Doctrine mapping
+make linter       # Lint Twig/YAML/container + validate Doctrine mapping
 ```
 
 **Database:**

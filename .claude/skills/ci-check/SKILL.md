@@ -37,17 +37,17 @@ noise once an earlier one is broken.
 |---|---|---|---|
 | 1 | `make phpcsfixer-dry` | Run PHP CS Fixer | Style. Fix with `make phpcsfixer`. |
 | 2 | `make twigcsfixer-dry` | Run Twig CS Fixer | Fix with `make twigcsfixer`. |
-| 3 | `make phpstan` | Run PHPStan | Level 8, `--memory-limit 256M`. |
-| 4 | `make test` | Run PHPUnit | Needs `make db-test` once, first run. |
+| 3 | `make linter` | Run linters | Twig, YAML, container and Doctrine mapping. |
+| 4 | `make phpstan` | Run PHPStan | Level 8, `--memory-limit 256M`. |
+| 5 | `make test` | Run PHPUnit | Needs `make db-test` once, first run. |
 
-CI runs step 4 as `make coverage` (Xdebug, slower). `make test` runs the same
-suites without coverage — use it locally and only reach for `make coverage` when
-you actually need the numbers.
+CI also runs `make test`, without coverage. Only reach for `make coverage`
+(Xdebug, slower) when you actually need the numbers.
 
 ## Reporting
 
 Report the first failing stage and its output. Do not dump the output of stages
-that passed — a bare "1–3 passed" line is enough.
+that passed — a bare "1–4 passed" line is enough.
 
 For a style failure (1 or 2), just run the non-dry fixer and say what it
 changed. Those are mechanical.
@@ -68,5 +68,5 @@ The test database has to exist before the suite can run:
 make db-test
 ```
 
-If step 4 fails with a connection or missing-table error and this is a fresh
+If step 5 fails with a connection or missing-table error and this is a fresh
 clone, that is the fix.
